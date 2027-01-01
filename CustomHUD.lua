@@ -891,7 +891,7 @@ if RequiredScript == "lib/managers/hud/hudteammate" then
 
 		self._icon = self._panel:bitmap({
 			name = "icon",
-			texture = "guis/textures/pd2/crimenet_skull", --replaced with something else, og was guis/textures/pd2/cn_miniskull
+			texture = "guis/textures/pd2/crimenet_skull", --og was guis/textures/pd2/cn_miniskull
 			color = Color.white,
 			h = height,
 			w = height,
@@ -1107,7 +1107,7 @@ if RequiredScript == "lib/managers/hud/hudteammate" then
 		self._animating_voice_com = true
 		local x = self._panel:w() / 2
 		local y = self._panel:h() / 2
-		icon:set_image("guis/textures/pd2/hud_icons", 64, 0, 32, 32 ) --TODO: i think this uses an invalid icon, need to check again
+		icon:set_image("guis/textures/pd2/hud_icons", 64, 0, 32, 32 ) --TODO: check icon again
 		icon:set_size(self._icon_size, self._icon_size)
 		icon:set_center(x, y)
 
@@ -1225,12 +1225,12 @@ if RequiredScript == "lib/managers/hud/hudteammate" then
 			h = self._downs_panel:h(),
 			w = self._downs_panel:w(),
 			font_size = self._downs_panel:h() * 0.7,
-			font = "fonts/font_medium_mf", --TODO: this needs a shadow
+			font = "fonts/font_medium_mf",
 			layer = 1,
 			blend_mode = "normal",
 		})
 --ty claude
-		self._downs_counter:set_text("3") --dont remove
+		self._downs_counter:set_text("3")
 		self._downs_panel:set_center(size / 2, size / 2)
 
 		self._condition_icon = self._panel:bitmap({
@@ -1259,7 +1259,7 @@ if RequiredScript == "lib/managers/hud/hudteammate" then
 		self._stored_health = 0
 		self._stored_health_max = 0
 		self._reviver_count = 0
-		self._max_downs = tweak_data.player.damage.LIVES_INIT --od will never exist on these versions anyway
+		self._max_downs = tweak_data.player.damage.LIVES_INIT
 		self._downs = 0
 		self._player_max_lives = self._max_downs + managers.player:upgrade_value("player", "additional_lives", 0)
 		self._player_lives = self._player_max_lives

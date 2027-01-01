@@ -23,9 +23,11 @@ if RequiredScript == "lib/units/enemies/cop/copdamage" then
 				--Enemy
 			elseif attacker:in_slot(25)	then
 				--Turret
-				local owner = attacker:base()._owner_id
-				if owner then 
-					killer =  managers.criminals:character_unit_by_peer_id(owner)
+				local base = attacker:base()
+				killer = base.get_owner and base:get_owner()
+				if not alive(killer) then
+					local owner_id = base._owner_id
+					killer = owner_id and managers.criminals:character_unit_by_peer_id(owner_id)
 				end
 			elseif attacker:base().thrower_unit then
 				killer = attacker:base():thrower_unit()

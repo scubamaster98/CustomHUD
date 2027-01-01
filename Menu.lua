@@ -85,7 +85,6 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 	end
 
 	local function change_teammatepanel_settings(id, value)
-		print("change_teammatepanel_settings: %s / %s", tostring(id), tostring(value))
 		CustomHUDMenu.setting_changed = true
 		CustomHUDMenu.settings.teammatepanels[id] = value
 	end
@@ -95,7 +94,6 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 	end
 
 	local function change_teammatepanel_settings_player(id, value)
-		print("change_teammatepanel_settings_player: %s / %s", tostring(id), tostring(value))
 		CustomHUDMenu.setting_changed = true
 		CustomHUDMenu.settings.teammatepanels.player[id] = value
 		refresh_teammatepanels("player")
@@ -106,7 +104,6 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 	end
 
 	local function change_teammatepanel_settings_teammate(id, value)
-		print("change_teammatepanel_settings_teammate: %s / %s", tostring(id), tostring(value))
 		CustomHUDMenu.setting_changed = true
 		CustomHUDMenu.settings.teammatepanels.teammate[id] = value
 		refresh_teammatepanels("teammate")
@@ -117,7 +114,6 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 	end
 
 	local function change_interaction_settings(id, value)
-		print("change_interaction_settings: %s / %s", tostring(id), tostring(value))
 		CustomHUDMenu.setting_changed = true
 		CustomHUDMenu.settings.interaction[id] = value
 	end
@@ -127,7 +123,6 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 	end
 
 	local function change_hudchat_settings(id, value)
-		print("change_hudchat_settings: %s / %s", tostring(id), tostring(value))
 		CustomHUDMenu.setting_changed = true
 		CustomHUDMenu.settings.hudchat[id] = value
 		
@@ -167,13 +162,13 @@ Hooks:Add("MenuManagerPopulateCustomMenus", "MenuManagerPopulateCustomMenus_Cust
 				change_clbk = change_hudchat_settings,
 				default_value_clbk = default_value_hudchat_settings,
 				{ "enable_chat", "toggle" },
+				{ "use_mouse", "toggle" },
 				{ "line_height", "slider", { min = 5, max = 25, step = 1, round = true }},
 				{ "width", "slider", { min = 100, max = 800, step = 10, round = true }},
 				{ "height", "slider", { min = 100, max = 800, step = 10, round = true }},
 				{ "x_offset", "slider", { min = 0, max = 100, step = 1 }},
 				{ "y_offset", "slider", { min = 0, max = 100, step = 1 }},
 				{ "fade_delay", "slider", { min = 1, max = 25, step = 1 }},
-				{ "use_mouse", "toggle" },
 			},
 
 			interaction_settings = {
